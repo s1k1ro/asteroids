@@ -2,7 +2,8 @@ import inspect
 import json
 import math
 from datetime import datetime
-
+#logger file created by boot.dev, contaings a logging function, takes a snapshot of the game once persecond
+#for up to 16 seconds o nuntil gae exits, snapshots saved to a file called game_state.jsonl
 __all__ = ["log_state", "log_event"]
 
 _FPS = 60
