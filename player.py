@@ -7,6 +7,7 @@ class Player(CircleShape):
         super().__init__(x,y,PLAYER_RADIUS)
         self.rotation = 0
         self.shot_cooldown_timer = 0
+        self.invulnerable_timer = 0 
     
     def rotate(self,dt): #rotate method define
         self.rotation += (PLAYER_TURN_SPEED * dt)
@@ -43,7 +44,10 @@ class Player(CircleShape):
         if keys[pygame.K_w]:
             self.move(dt)
         if keys[pygame.K_SPACE]:
-            self.shoot()            
+            self.shoot()     
+        if self.invulnerable_timer > 0:
+            self.invulnerable_timer -= dt #count down by delta time(per frame)
+        self.wrap_position() #after moving check if we need to wrap          
 
     def triangle(self):
         forward = pygame.Vector2(0, 1).rotate(self.rotation)
@@ -54,4 +58,7 @@ class Player(CircleShape):
         return [a, b, c]
     
     def draw(self,screen):
+        if self.invulnerable_timer > 0:
+            if self.invulnerable_timer % 0.2 > 0.1: #only draw if the time is even (for flickering effect)
+                return #skip the drawing
         pygame.draw.polygon(screen, "white", self.triangle(),LINE_WIDTH)

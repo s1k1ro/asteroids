@@ -1,4 +1,5 @@
 import pygame
+from constants import SCREEN_WIDTH, SCREEN_HEIGHT
 
 # Base class for game objects
 class CircleShape(pygame.sprite.Sprite): #new CircleShape class that inherity from sptire to represent objects in our game that are treated as circles
@@ -28,3 +29,19 @@ class CircleShape(pygame.sprite.Sprite): #new CircleShape class that inherity fr
     def update(self,dt):
         #must override
         pass
+    
+    def wrap_position(self):
+        
+        buffer = self.radius
+        #if you go off from left come in from right
+        if self.position.x < -buffer:
+            self.position.x = SCREEN_WIDTH + buffer
+        #elif if you go off form right come from left
+        elif self.position.x > SCREEN_WIDTH + buffer:
+            self.position.x = -buffer
+        
+        if self.position.y < -buffer:
+            self.position.y = SCREEN_HEIGHT + buffer
+        elif self.position.y > SCREEN_HEIGHT + buffer:
+            self.position.y = -buffer
+    
